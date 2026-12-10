@@ -439,19 +439,17 @@ export default function App() {
             <span className="section-toggle-end"><small>{specialLinks.length + 1} atalhos</small><span className="toggle-icon" aria-hidden="true">{specialOpen ? '🔼' : '🔽'}</span></span>
           </button>
           <div className="submenu glass-surface" id="special-links" hidden={!specialOpen}>
-            {specialLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
-            <div className="project-group">
-              <button className="link-card glass-surface tone-cyan is-compact" type="button" onClick={() => setPrintingOpen((current) => !current)} aria-expanded={printingOpen} aria-controls="printing-links">
-                <span className="card-icon" aria-hidden="true">🖨️</span>
-                <div className="card-copy">
-                  <h3>Impressão 3D</h3>
-                  <p>Modelos dos vídeos e o conjunto SKÅDIS.</p>
-                </div>
-                <span className="section-toggle-end"><small>{printingLinks.length} projetos</small><span className="toggle-icon" aria-hidden="true">{printingOpen ? '🔼' : '🔽'}</span></span>
-              </button>
-              <div className="submenu" id="printing-links" hidden={!printingOpen}>
-                {printingLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
+            <button className="link-card glass-surface tone-cyan is-compact" type="button" onClick={() => setPrintingOpen((current) => !current)} aria-expanded={printingOpen} aria-controls="printing-links">
+              <span className="card-icon" aria-hidden="true">🖨️</span>
+              <div className="card-copy">
+                <h3>Impressão 3D</h3>
+                <p>Modelos dos vídeos e o conjunto SKÅDIS.</p>
               </div>
+              <span className="section-toggle-end"><small>{printingLinks.length} projetos</small><span className="toggle-icon" aria-hidden="true">{printingOpen ? '🔼' : '🔽'}</span></span>
+            </button>
+            {specialLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
+            <div className="submenu printing-submenu" id="printing-links" hidden={!printingOpen}>
+              {printingLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
             </div>
           </div>
         </section>
