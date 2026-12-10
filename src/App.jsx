@@ -77,6 +77,7 @@ const tocaLinks = [
 ];
 
 const specialLinks = [
+  { title: 'Impressão 3D', description: 'Modelos dos vídeos e o conjunto SKÅDIS.', icon: '🖨️', action: 'printing', tone: 'cyan' },
   { title: 'GT Engineer', description: 'Ferramenta para acertar carros, pistas e eventos no Gran Turismo 7.', icon: '🏎️', href: '/gt-engineer/', tone: 'gold', featured: true },
   { title: 'Prompt Lab', description: 'Prompts para criar, editar e brincar com IA.', icon: '✨', href: '/prompts/', tone: 'violet' },
   { title: 'Wallpapers favoritos', description: 'Minha curadoria do Wallpaper Engine.', icon: '🖼️', href: 'https://steamcommunity.com/id/mottameister/myworkshopfiles?appid=431960&browsefilter=mysubscriptions', tone: 'cyan' }
@@ -91,6 +92,11 @@ const printingLinks = [
 ];
 
 const modalContent = {
+  printing: {
+    title: 'Impressão 3D',
+    subtitle: 'Os modelos dos vídeos que vocês pediram no Insta.',
+    links: printingLinks.map(({ title, description, href, action }) => [title, description, href, action])
+  },
   skadis: {
     title: 'Conjunto SKÅDIS',
     subtitle: 'Os links do painel e dos acessórios que vocês pediram no Insta.',
@@ -207,7 +213,7 @@ function LinkCard({ item, compact = false, onOpen }) {
   );
 
   if (item.action) {
-    return <button className={className} type="button" onClick={() => onOpen(item.action)}>{content}</button>;
+    return <button className={className} type="button" aria-haspopup="dialog" onClick={() => onOpen(item.action)}>{content}</button>;
   }
 
   return (
@@ -217,7 +223,7 @@ function LinkCard({ item, compact = false, onOpen }) {
   );
 }
 
-function Modal({ type, onClose }) {
+function Modal({ type, onClose, onOpen }) {
   const content = type ? modalContent[type] : null;
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -255,7 +261,12 @@ function Modal({ type, onClose }) {
           <button ref={closeButtonRef} className="modal-close" type="button" onClick={closeDialog} aria-label="Fechar">✖️</button>
         </div>
         <div className="modal-links">
-          {content.links.map(([title, description, href]) => (
+          {content.links.map(([title, description, href, action]) => action ? (
+            <button key={title} type="button" onClick={() => onOpen(action)}>
+              <span><strong>{title}</strong>{description && <small>{description}</small>}</span>
+              <Arrow />
+            </button>
+          ) : (
             <a key={title} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
               <span><strong>{title}</strong>{description && <small>{description}</small>}</span>
               <Arrow />
@@ -271,7 +282,6 @@ export default function App() {
   const [modal, setModal] = useState(null);
   const [tocaOpen, setTocaOpen] = useState(false);
   const [specialOpen, setSpecialOpen] = useState(false);
-  const [printingOpen, setPrintingOpen] = useState(false);
   const [loftOpen, setLoftOpen] = useState(false);
   const focusLoftRoom = useCallback((frame) => { frame?.focus(); }, []);
   const [communityStats, setCommunityStats] = useState(null);
@@ -436,21 +446,10 @@ export default function App() {
           <button className="section-toggle glass-surface" type="button" onClick={() => setSpecialOpen((current) => !current)} aria-expanded={specialOpen} aria-controls="special-links">
             <span className="section-symbol" aria-hidden="true">🛠️</span>
             <span className="section-toggle-copy"><small>FORA DA TOCA</small><strong>Projetos</strong><span>Ferramentas, ideias e impressões 3D dos vídeos.</span></span>
-            <span className="section-toggle-end"><small>{specialLinks.length + 1} atalhos</small><span className="toggle-icon" aria-hidden="true">{specialOpen ? '🔼' : '🔽'}</span></span>
+            <span className="section-toggle-end"><small>{specialLinks.length} atalhos</small><span className="toggle-icon" aria-hidden="true">{specialOpen ? '🔼' : '🔽'}</span></span>
           </button>
           <div className="submenu glass-surface" id="special-links" hidden={!specialOpen}>
-            <button className="link-card glass-surface tone-cyan is-compact" type="button" onClick={() => setPrintingOpen((current) => !current)} aria-expanded={printingOpen} aria-controls="printing-links">
-              <span className="card-icon" aria-hidden="true">🖨️</span>
-              <div className="card-copy">
-                <h3>Impressão 3D</h3>
-                <p>Modelos dos vídeos e o conjunto SKÅDIS.</p>
-              </div>
-              <span className="section-toggle-end"><small>{printingLinks.length} projetos</small><span className="toggle-icon" aria-hidden="true">{printingOpen ? '🔼' : '🔽'}</span></span>
-            </button>
             {specialLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
-            <div className="submenu printing-submenu" id="printing-links" hidden={!printingOpen}>
-              {printingLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
-            </div>
           </div>
         </section>
       </main>
@@ -461,7 +460,7 @@ export default function App() {
         <span>© 2026</span>
       </footer>
 
-      <Modal type={modal} onClose={() => setModal(null)} />
+      <Modal type={modal} onClose={() => setModal(null)} onOpen={setModal} />
     </div>
   );
 }
