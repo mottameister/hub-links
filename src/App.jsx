@@ -79,8 +79,10 @@ const tocaLinks = [
 const specialLinks = [
   { title: 'GT Engineer', description: 'Ferramenta para acertar carros, pistas e eventos no Gran Turismo 7.', icon: '🏎️', href: '/gt-engineer/', tone: 'gold', featured: true },
   { title: 'Prompt Lab', description: 'Prompts para criar, editar e brincar com IA.', icon: '✨', href: '/prompts/', tone: 'violet' },
-  { title: 'GitHub', description: 'Projetos, código e coisas em construção.', icon: '💻', href: 'https://github.com/mottameister', tone: 'neutral' },
-  { title: 'Wallpapers favoritos', description: 'Minha curadoria do Wallpaper Engine.', icon: '🖼️', href: 'https://steamcommunity.com/id/mottameister/myworkshopfiles?appid=431960&browsefilter=mysubscriptions', tone: 'cyan' },
+  { title: 'Wallpapers favoritos', description: 'Minha curadoria do Wallpaper Engine.', icon: '🖼️', href: 'https://steamcommunity.com/id/mottameister/myworkshopfiles?appid=431960&browsefilter=mysubscriptions', tone: 'cyan' }
+];
+
+const printingLinks = [
   { title: 'Extensor de analógico — DualSense', description: 'Peça para aumentar a altura do analógico do controle de PS5.', meta: 'IMPRESSÃO 3D', icon: '🎮', href: 'https://makerworld.com/pt/models/97516-playstation-5-dualsense-thumb-stick-raiser#profileId-104082', tone: 'cyan' },
   { title: 'Moldura central — DualSense', description: 'Moldura frontal para repor ou personalizar o visual do controle de PS5.', meta: 'IMPRESSÃO 3D', icon: '🎮', href: 'https://makerworld.com/pt/models/2683780-ps5-center-trim#profileId-2972649', tone: 'cyan' },
   { title: 'Analógico de reposição — DualSense', description: 'Modelo para imprimir uma peça de reposição do analógico do controle de PS5.', meta: 'IMPRESSÃO 3D', icon: '🕹️', href: 'https://makerworld.com/pt/models/3100912-joystick-de-remplacement-manette-ps5-dualsense', tone: 'cyan' },
@@ -269,6 +271,7 @@ export default function App() {
   const [modal, setModal] = useState(null);
   const [tocaOpen, setTocaOpen] = useState(false);
   const [specialOpen, setSpecialOpen] = useState(false);
+  const [printingOpen, setPrintingOpen] = useState(false);
   const [loftOpen, setLoftOpen] = useState(false);
   const focusLoftRoom = useCallback((frame) => { frame?.focus(); }, []);
   const [communityStats, setCommunityStats] = useState(null);
@@ -433,10 +436,23 @@ export default function App() {
           <button className="section-toggle glass-surface" type="button" onClick={() => setSpecialOpen((current) => !current)} aria-expanded={specialOpen} aria-controls="special-links">
             <span className="section-symbol" aria-hidden="true">🛠️</span>
             <span className="section-toggle-copy"><small>FORA DA TOCA</small><strong>Projetos</strong><span>Ferramentas, ideias e impressões 3D dos vídeos.</span></span>
-            <span className="section-toggle-end"><small>{specialLinks.length} links</small><span className="toggle-icon" aria-hidden="true">{specialOpen ? '🔼' : '🔽'}</span></span>
+            <span className="section-toggle-end"><small>{specialLinks.length + 1} atalhos</small><span className="toggle-icon" aria-hidden="true">{specialOpen ? '🔼' : '🔽'}</span></span>
           </button>
           <div className="submenu glass-surface" id="special-links" hidden={!specialOpen}>
             {specialLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
+            <div className="project-group">
+              <button className="link-card glass-surface tone-cyan is-compact" type="button" onClick={() => setPrintingOpen((current) => !current)} aria-expanded={printingOpen} aria-controls="printing-links">
+                <span className="card-icon" aria-hidden="true">🖨️</span>
+                <div className="card-copy">
+                  <h3>Impressão 3D</h3>
+                  <p>Modelos dos vídeos e o conjunto SKÅDIS.</p>
+                </div>
+                <span className="section-toggle-end"><small>{printingLinks.length} projetos</small><span className="toggle-icon" aria-hidden="true">{printingOpen ? '🔼' : '🔽'}</span></span>
+              </button>
+              <div className="submenu" id="printing-links" hidden={!printingOpen}>
+                {printingLinks.map((item) => <LinkCard key={item.title} item={item} compact onOpen={setModal} />)}
+              </div>
+            </div>
           </div>
         </section>
       </main>
