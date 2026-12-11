@@ -100,6 +100,7 @@ const modalContent = {
   skadis: {
     title: 'Conjunto SKÅDIS',
     subtitle: 'Os links do painel e dos acessórios que vocês pediram no Insta.',
+    back: 'printing',
     links: [
       ['Pegboard — SKÅDIS Pro', 'Painel perfurado modular para organizar o setup.', 'https://makerworld.com/pt/models/2048355-skadis-pro-pegboard-system#profileId-2210509'],
       ['Add-ons — Tsomit', 'Modelos e acessórios do criador para complementar o conjunto.', 'https://makerworld.com/pt/@Tsomit/upload']
@@ -227,12 +228,13 @@ function Modal({ type, onClose, onOpen }) {
   const content = type ? modalContent[type] : null;
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const backButtonRef = useRef(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     dialog.showModal();
-    closeButtonRef.current.focus();
+    (backButtonRef.current ?? closeButtonRef.current).focus();
     return () => dialog.close();
   }, [content]);
 
@@ -254,6 +256,7 @@ function Modal({ type, onClose, onOpen }) {
       <div className="modal-card glass-surface">
         <div className="modal-head">
           <div>
+            {content.back && <button ref={backButtonRef} className="modal-back" type="button" onClick={() => onOpen(content.back)} aria-label={`Voltar para ${modalContent[content.back].title}`}><span aria-hidden="true">←</span> Voltar</button>}
             {content.subtitle && <span className="eyebrow">ATALHO RÁPIDO</span>}
             <h2 id="modal-title">{content.title}</h2>
             {content.subtitle && <p>{content.subtitle}</p>}
