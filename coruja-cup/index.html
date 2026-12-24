@@ -3,122 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Coruja Cup · Torneio das Sombras — 24/10</title>
-  <meta name="description" content="Torneio das Sombras em 24 de outubro de 2026. Ghost, Dark e Poison, batalhas Singles e inscrições na Toca da Coruja." />
-  <meta name="theme-color" content="#a855f7" />
-  <meta property="og:title" content="Coruja Cup · Torneio das Sombras — 24/10" />
-  <meta property="og:description" content="24 de outubro de 2026: prepare seu time e inscreva-se no Torneio das Sombras." />
-  <meta property="og:image" content="https://mottameister.xyz/coruja-cup/assets/decidueye-halloween.webp" />
-  <meta property="og:image:alt" content="Decidueye na Toca da Coruja em uma noite de Halloween" />
+  <title>Coruja Cup · Próximo torneio em breve</title>
+  <meta name="description" content="Aguardando a data do próximo torneio da Coruja Cup. Acompanhe os anúncios no Discord da Toca da Coruja." />
+  <meta name="theme-color" content="#17111f" />
+  <meta property="og:title" content="Coruja Cup · Próximo torneio em breve" />
+  <meta property="og:description" content="Aguardando a data do próximo torneio. Fique atento no Discord da Toca da Coruja." />
+  <meta property="og:image" content="https://mottameister.xyz/social-card.jpg" />
+  <meta property="og:image:alt" content="Mottameister · Toca da Coruja" />
   <link rel="stylesheet" href="/site-controls.css" />
-  <link rel="stylesheet" href="/coruja-cup/coruja-cup.css?v=20261006-2" />
+  <link rel="stylesheet" href="/coruja-cup/coruja-cup.css?v=20261224" />
+  <link rel="stylesheet" href="/coruja-cup/waiting.css?v=20261224" />
 </head>
-<body class="coruja-cup-page">
+<body class="coruja-cup-page cup-waiting">
   <div id="coruja-cup-rays" aria-hidden="true"></div>
   <main class="page">
     <nav class="topbar" aria-label="Navegação">
       <a class="back" href="/">← voltar ao hub</a>
     </nav>
-
-    <section class="hero">
-      <div class="hero-copy">
-        <img class="hero-art" src="/coruja-cup/assets/decidueye-halloween.webp" width="1024" height="1024" alt="Decidueye entre abóboras iluminadas, velas e árvores sob a lua de Halloween" fetchpriority="high" />
-        <div class="hero-intro">
-          <span class="kicker">Toca da Coruja apresenta</span>
-          <h1>Coruja Cup</h1><p class="edition-title">Torneio das Sombras</p>
-          <p class="lead">O Halloween chegou à Toca. Prepare sua equipe para o Torneio das Sombras: Ghost, Dark e Poison entram em campo em 24 de outubro de 2026.</p>
-        </div>
-
-        <div class="quick-grid" aria-label="Resumo do evento">
-          <div class="quick"><strong>24 de outubro</strong><span>2026 · horário a confirmar no Discord.</span></div>
-          <div class="quick"><strong>Singles · 1×1</strong><span>6 Pokémon por time.</span></div>
-          <div class="quick"><strong>Ghost · Dark · Poison</strong><span>Cada Pokémon deve ter pelo menos um desses tipos.</span></div>
-        </div>
+    <section class="waiting-card" aria-labelledby="cup-title">
+      <div class="waiting-emblem" aria-hidden="true">🏆</div>
+      <span class="kicker">Toca da Coruja apresenta</span>
+      <h1 id="cup-title">Coruja Cup</h1>
+      <span class="waiting-status">Arena em preparação</span>
+      <h2>Aguardando a data do próximo torneio.</h2>
+      <p class="waiting-copy">Fique atento no Discord. A data, as regras e a abertura das inscrições serão anunciadas no canal #anúncios da Toca da Coruja.</p>
+      <div class="waiting-actions">
+        <a class="waiting-discord" href="https://discord.com/channels/769355200774799360/1479001355262890054" target="_blank" rel="noopener noreferrer"><span>Acompanhar no #anúncios</span><span aria-hidden="true">↗</span></a>
+        <a class="waiting-join" href="https://discord.com/invite/TcSFAXGr6a" target="_blank" rel="noopener noreferrer">Entrar no Discord</a>
       </div>
-
-      <aside class="form-panel" aria-label="Formulário de inscrição">
-        <div class="spots">
-          <div class="stat"><strong>24/10</strong><span>sábado · 2026</span></div>
-          <div class="stat"><strong>Singles</strong><span>6 Pokémon</span></div>
-        </div>
-
-        <h2 class="form-title">Inscrição</h2>
-        <p class="form-copy">Garanta sua inscrição no Torneio das Sombras. Informe seu nick e usuário do Discord para a organização entrar em contato.</p>
-
-        <form data-registration-form>
-          <div class="field">
-            <label for="minecraftNick">Nick no Minecraft</label>
-            <input id="minecraftNick" name="minecraftNick" autocomplete="nickname" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" title="Use seu nick Java: 3 a 16 letras, números ou underline." required />
-          </div>
-
-          <div class="field">
-            <label for="discordName">Nome no Discord</label>
-            <input id="discordName" name="discordName" placeholder="ex: mottameister" maxlength="60" required />
-          </div>
-
-          <div class="field">
-            <label for="timezone">Fuso/país</label>
-            <input id="timezone" name="timezone" maxlength="80" placeholder="ex: Brasil, EUA Eastern, Portugal" />
-          </div>
-
-          <div class="field">
-            <label for="notes">Observações</label>
-            <textarea id="notes" name="notes" maxlength="420" placeholder="Algo que a organização precisa saber?"></textarea>
-          </div>
-
-          <label class="check">
-            <input type="checkbox" name="rulesAccepted" required />
-            <span>Li e aceito as regras do Torneio das Sombras descritas nesta página.</span>
-          </label>
-
-          <label class="check">
-            <input type="checkbox" name="scheduleConfirmed" required />
-            <span>Pretendo participar em 24/10 e acompanharei o Discord para confirmar o horário e as orientações.</span>
-          </label>
-
-          <p class="form-copy privacy-copy">Seus dados ficam disponíveis apenas à organização para administrar o torneio e entrar em contato pelo Discord.</p><button class="button" type="submit">Enviar inscrição</button>
-          <div class="message" data-message role="status" aria-live="polite"></div>
-        </form>
-      </aside>
+      <p class="waiting-footnote">Já faz parte da Toca? O primeiro botão leva direto ao canal. Se ainda não entrou, use o convite ao lado.</p>
     </section>
-
-    <section class="arena-panel" aria-labelledby="arena-title">
-      <img class="arena-art" src="/coruja-cup/assets/arena-hoopa.webp" width="1148" height="1013" alt="Arena de batalhas no Minecraft construída sob uma enorme estátua de Hoopa" loading="lazy" decoding="async" />
-      <div class="arena-copy">
-        <span class="kicker">O palco das batalhas</span>
-        <h2 id="arena-title">Arena do Hoopa</h2>
-        <p class="lead">É aqui que as batalhas do Torneio das Sombras vão acontecer. Prepare seu time para entrar na arena da Toca da Coruja.</p>
-        <span class="arena-tag">24 de outubro · Torneio das Sombras</span>
-      </div>
-    </section>
-
-    <section class="content" aria-label="Informações do torneio">
-      <div class="panel">
-        <h2>Regras de batalha</h2>
-        <ul class="rule-list">
-          <li>Batalhas Singles (1×1), com 6 Pokémon por time.</li>
-          <li>Cada Pokémon deve ter pelo menos uma tipagem Ghost, Dark ou Poison. Tipos duplos são permitidos: Mimikyu (Ghost/Fairy), por exemplo, pode participar.</li>
-          <li>O torneio segue as cláusulas e regras da Smogon — SV OU.</li>
-          <li>Pokémon Lendários, Paradoxo e Ultra Beasts não são permitidos.</li>
-          <li>Fora essas restrições, não há banimentos adicionais: o time deve respeitar as cláusulas e regras de SV OU.</li>
-          <li>Mega Evolução, Terastalização, Z-Move e Dynamax são permitidos, mas você só pode usar uma dessas mecânicas por batalha.</li>
-          <li>Times que não estiverem de acordo com as regras serão desclassificados.</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h2>Premiação · top 3</h2>
-        <ul class="rule-list prize-list">
-          <li><strong>1º lugar</strong><br>Hoopa Shiny + 500k</li>
-          <li><strong>2º lugar</strong><br>Omni Ring + 300k</li>
-          <li><strong>3º lugar</strong><br>Cristal de Raid + 200k</li>
-        </ul>
-        <h2 class="details-title">Fique atento</h2>
-        <p class="form-copy">24 de outubro de 2026. O horário, a organização da chave e demais orientações serão anunciados no Discord da Toca da Coruja.</p>
-        <p class="form-copy">Comece a preparar sua equipe. A noite das sombras está chegando.</p>
-      </div>
-    </section>
+    <footer class="waiting-footer">TOCA DA CORUJA · CORUJA CUP</footer>
   </main>
-
   <div class="site-controls" aria-label="Preferências do site">
     <div class="site-control-group" aria-label="Tema">
       <button class="site-control" type="button" data-theme-choice="dark" aria-label="Dark mode">Dark</button>
@@ -129,9 +45,7 @@
       <button class="site-control" type="button" data-lang-choice="en-US" aria-label="English">EN</button>
     </div>
   </div>
-
   <script type="module" src="/src/coruja-cup.jsx"></script>
-  <script src="/coruja-cup/controls.js?v=20261006-2"></script>
-  <script src="/coruja-cup/coruja-cup.js?v=20261006-1"></script>
+  <script src="/coruja-cup/controls.js?v=20261224"></script>
 </body>
 </html>

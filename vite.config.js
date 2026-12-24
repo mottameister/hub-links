@@ -13,6 +13,7 @@ const staticEntries = [
   'coruja-cup/controls.js',
   'coruja-cup/coruja-cup.js',
   'coruja-cup/coruja-cup.css',
+  'coruja-cup/waiting.css',
   'prompts',
   'propostas',
   'honey',

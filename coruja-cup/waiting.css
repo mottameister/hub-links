@@ -1,0 +1,32 @@
+.cup-waiting .page { min-height: 100svh; display: flex; flex-direction: column; }
+.cup-waiting .topbar { margin-bottom: 32px; }
+.waiting-card { position: relative; width: min(760px, 100%); margin: auto; padding: clamp(32px, 6vw, 72px); overflow: hidden; text-align: center; border: 1px solid rgba(190, 168, 255, .22); border-radius: 32px; background: linear-gradient(145deg, rgba(33, 26, 52, .86), rgba(15, 13, 25, .92)); box-shadow: 0 24px 90px rgba(99, 57, 167, .18); backdrop-filter: blur(24px); }
+.waiting-card::before, .waiting-card::after { content: ''; position: absolute; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(125deg, #d0b6f6 0 18px, #44305e 18px 36px); opacity: .85; }
+.waiting-card::before { top: 0; }
+.waiting-card::after { bottom: 0; }
+.waiting-emblem { display: grid; place-items: center; width: 88px; height: 88px; margin: 0 auto 28px; border: 1px solid rgba(194, 157, 255, .3); border-radius: 26px; background: radial-gradient(circle at 35% 20%, rgba(186, 133, 255, .22), rgba(144, 100, 218, .06)); font-size: 42px; }
+.cup-waiting .kicker { color: #c5acee; font-size: 11px; letter-spacing: .18em; }
+.cup-waiting h1 { max-width: none; margin: 16px 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(46px, 9vw, 76px); line-height: 1; letter-spacing: -.055em; }
+.waiting-status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(231, 192, 123, .24); border-radius: 999px; background: rgba(231, 192, 123, .07); color: #e8c58c; font-size: 12px; font-weight: 600; }
+.waiting-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.waiting-card h2 { max-width: 520px; margin: 26px auto 16px; font-size: clamp(25px, 4vw, 36px); line-height: 1.18; font-weight: 600; letter-spacing: -.035em; }
+.waiting-copy { max-width: 480px; margin: 0 auto; color: #c1b6d1; font-size: 16px; line-height: 1.7; }
+.waiting-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.waiting-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 14px 22px; border-radius: 14px; font-size: 14px; font-weight: 700; line-height: 1.35; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.waiting-discord { background: #cab5f0; color: #231735; border: 1px solid #cab5f0; }
+.waiting-join { background: rgba(255, 255, 255, .05); color: #e3d8f4; border: 1px solid rgba(216, 194, 250, .22); }
+.waiting-actions a:hover { transform: translateY(-2px); }
+.waiting-discord:hover { background: #decbff; }
+.waiting-join:hover { background: rgba(255, 255, 255, .1); }
+.cup-waiting a:focus-visible, .cup-waiting button:focus-visible { outline: 3px solid #e9c88c; outline-offset: 5px; }
+.waiting-footnote { margin: 22px auto 0; color: #ac9cbd; font-size: 12px; line-height: 1.6; }
+.waiting-footer { padding: 32px 0 70px; color: #ac9cbd; text-align: center; font-size: 11px; letter-spacing: .12em; }
+html[data-theme="light"] .waiting-card { color: #241a34; border-color: rgba(94, 65, 132, .2); background: linear-gradient(145deg, rgba(255, 255, 255, .93), rgba(245, 239, 255, .91)); box-shadow: 0 24px 80px rgba(92, 64, 138, .12); }
+html[data-theme="light"] .cup-waiting .kicker { color: #6e4d99; }
+html[data-theme="light"] .waiting-status { color: #795014; background: rgba(172, 122, 39, .08); border-color: rgba(121, 80, 20, .25); }
+html[data-theme="light"] .waiting-copy { color: #635572; }
+html[data-theme="light"] .waiting-join { color: #4d346d; background: rgba(117, 83, 166, .06); border-color: rgba(94, 65, 132, .25); }
+html[data-theme="light"] .waiting-footnote, html[data-theme="light"] .waiting-footer { color: #72617f; }
+html[data-theme="light"] .cup-waiting a:focus-visible, html[data-theme="light"] .cup-waiting button:focus-visible { outline-color: #7751ac; }
+@media (max-width: 580px) { .waiting-card { padding: 36px 22px; border-radius: 24px; } .waiting-actions { flex-direction: column; } .waiting-actions a { width: 100%; } .waiting-footer { padding-bottom: 104px; } }
+@media (prefers-reduced-motion: reduce) { .waiting-actions a { transition: none; } }

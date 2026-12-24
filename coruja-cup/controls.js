@@ -5,6 +5,13 @@
   const originalText = new WeakMap();
 
   const translations = {
+    "Arena em preparação": "Arena in preparation",
+    "Entre uma edição e outra": "Between tournaments",
+    "Aguardando a data do próximo torneio.": "Waiting for the next tournament date.",
+    "Fique atento no Discord. A data, as regras e a abertura das inscrições serão anunciadas no canal #anúncios da Toca da Coruja.": "Stay tuned on Discord. The date, rules, and registration opening will be posted in the Toca da Coruja #announcements channel.",
+    "Acompanhar no #anúncios": "Follow #announcements",
+    "Entrar no Discord": "Join Discord",
+    "Já faz parte da Toca? O primeiro botão leva direto ao canal. Se ainda não entrou, use o convite ao lado.": "Already in the community? The first button opens the channel directly. Otherwise, use the invitation next to it.",
     "← voltar ao hub": "← back to hub",
     "← voltar para Coruja Cup": "← back to Coruja Cup",
     "Toca da Coruja apresenta": "Owl's Nest presents",

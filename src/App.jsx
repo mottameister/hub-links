@@ -52,8 +52,8 @@ const tocaLinks = [
   },
   {
     title: 'Coruja Cup',
-    description: 'Inscrições abertas para a próxima edição.',
-    meta: 'VAGAS LIMITADAS',
+    description: 'Aguardando a data do próximo torneio. Fique atento no Discord.',
+    meta: 'PRÓXIMA EDIÇÃO',
     icon: '🏆',
     href: '/coruja-cup/',
     tone: 'violet'
@@ -120,7 +120,7 @@ const modalContent = {
   mice: {
     title: 'Mouses dos vídeos',
     links: [
-      ['RAGNOK 88', null, 'https://ragnok.com/opbcuk'],
+      ['RAGNOK 88', null, 'https://ragnok.com/products/ragnok-wireless-gaming-mouse-8khz-elite-performance-edition?bg_ref=29fZ9W4tNn'],
       ['ErgoStrike7', null, 'https://ragnok.com/tfaffp']
     ]
   },
