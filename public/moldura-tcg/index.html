@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f5">
+  <title>Moldura TCG · Montagem em 3D | 3D Motta</title>
+  <meta name="description" content="Gire a Moldura TCG, explore as peças e acompanhe a montagem da sua carta em cinco passos.">
+  <link rel="canonical" href="https://www.mottameister.xyz/moldura-tcg/">
+  <meta property="og:title" content="Moldura TCG · Guia de montagem em 3D">
+  <meta property="og:description" content="Veja como encaixar a carta, o acrílico e a barra inferior em cinco passos.">
+  <meta property="og:image" content="https://www.mottameister.xyz/moldura-tcg/capa.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="./estilo.css">
+  <script type="module" src="./guia.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="cubo" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12M3 7l9 5 9-5M7.5 4.5l9 5"/></symbol>
+  <symbol id="olho" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="camadas" viewBox="0 0 24 24"><path d="m2 7 10 5 10-5-10-5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="girar" viewBox="0 0 24 24"><path d="M7 10c-3 1-5 2-5 4 0 3 4 5 10 5s10-2 10-5c0-2-2-3-5-4M9 16l3 3-3 3M12 3v9M9 6l3-3 3 3"/></symbol>
+</svg>
+<main>
+  <section class="stage" aria-label="Prévia interativa da moldura">
+    <header><a href="/" aria-label="3D Motta · Página inicial"><svg><use href="#cubo"/></svg>3D MOTTA</a><span>Protótipo 09</span><small id="hint"><svg><use href="#girar"/></svg>Arraste para girar</small></header>
+    <div class="scene">
+      <img id="poster" src="./montada.webp" alt="Moldura preta com uma carta centralizada sobre o fundo azul">
+      <canvas tabindex="0" aria-label="Modelo 3D da moldura. Arraste ou use as setas para girar." hidden></canvas>
+    </div>
+    <nav aria-label="Câmera do modelo" hidden id="camera">
+      <button data-view="frente">Frente</button>
+      <button data-view="verso">Verso</button>
+      <i></i>
+      <button id="menos" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+      <output id="pct">100%</output>
+      <button id="mais" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+      <i></i>
+      <button id="reset" aria-label="Restaurar visualização" title="Restaurar visualização"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.4 6"/></svg></button>
+    </nav>
+    <small id="static" hidden>Prévia em imagem</small>
+  </section>
+  <aside>
+    <div class="panel">
+      <section id="explorar">
+        <h1>Moldura TCG</h1>
+        <p class="measure">153 × 204 × 8,8 mm</p>
+        <a href="#montagem" class="cta"><svg><use href="#camadas"/></svg>Como montar<svg class="end"><use href="#seta"/></svg></a>
+        <div id="explorer-tools" hidden>
+          <h2>Visualização</h2>
+          <div class="pair"><button data-view="inicio" aria-pressed="true">Montada</button><button data-view="explodida" aria-pressed="false">Explodida</button></div>
+          <input type="range" aria-label="Separação das peças" min="0" max="100" value="0" id="spread">
+          <h2>Peças visíveis</h2>
+          <div id="pieces"></div>
+          <p class="tip">Toque em uma peça da lista para ocultar ou mostrar.</p>
+        </div>
+        <div id="fallback" hidden>
+          <h2>Peças da moldura</h2>
+          <img src="./pecas.webp" alt="Aro em U, barra inferior, acrílico, carta e fundo azul">
+          <p>Seu navegador está exibindo a versão ilustrada. O guia de montagem continua disponível.</p>
+        </div>
+        <noscript>Ative o JavaScript para usar a prévia e o passo a passo interativo.</noscript>
+      </section>
+      <section id="aula" hidden aria-label="Guia de montagem">
+        <a class="back" href="#modelo"><svg><use href="#seta"/></svg>Voltar ao modelo</a>
+        <p class="eyebrow">Guia de montagem</p>
+        <div id="progress" aria-label="Ir para a etapa"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="count"></p>
+          <h2 id="step-title" tabindex="-1"></h2>
+          <p id="description"></p>
+          <p id="check"></p>
+        </div>
+        <div class="turn">
+          <button id="prev" aria-label="Passo anterior"><svg><use href="#seta"/></svg></button>
+          <button id="next" class="cta"><span>Próximo passo</span><svg class="end"><use href="#seta"/></svg></button>
+        </div>
+        <details><summary>Como trocar a carta?</summary><p>Retire a moldura da parede e deite-a. Aperte os dois dentes laterais para dentro e puxe a barra para baixo. Segure o conjunto e empurre de leve a borda inferior do acrílico para o verso até passar pelos dois apoios. Deslize as três camadas para fora juntas.</p></details>
+      </section>
+    </div>
+    <footer>Prévia ilustrativa · Encaixe em fase de teste</footer>
+  </aside>
+</main>
+</body>
+</html>
