@@ -84,6 +84,7 @@ const specialLinks = [
 ];
 
 const printingLinks = [
+  { title: 'Bandeja de snacks do Corujão', description: 'Bandeja com compartimentos para lanches e bebida, como as que usei no Corujão.', meta: 'IMPRESSÃO 3D', icon: '🍿', href: 'https://makerworld.com/pt/models/3406776-movie-snack-tray#profileId-3879758', tone: 'gold' },
   { title: 'Extensor de analógico — DualSense', description: 'Peça para aumentar a altura do analógico do controle de PS5.', meta: 'IMPRESSÃO 3D', icon: '🎮', href: 'https://makerworld.com/pt/models/97516-playstation-5-dualsense-thumb-stick-raiser#profileId-104082', tone: 'cyan' },
   { title: 'Moldura central — DualSense', description: 'Moldura frontal para repor ou personalizar o visual do controle de PS5.', meta: 'IMPRESSÃO 3D', icon: '🎮', href: 'https://makerworld.com/pt/models/2683780-ps5-center-trim#profileId-2972649', tone: 'cyan' },
   { title: 'Analógico de reposição — DualSense', description: 'Modelo para imprimir uma peça de reposição do analógico do controle de PS5.', meta: 'IMPRESSÃO 3D', icon: '🕹️', href: 'https://makerworld.com/pt/models/3100912-joystick-de-remplacement-manette-ps5-dualsense', tone: 'cyan' },
