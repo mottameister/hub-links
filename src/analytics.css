@@ -10,9 +10,9 @@ body {
   margin: 0;
   color-scheme: dark;
   --peach: #ffb28e;
-  --blue: #91c7ff;
+  --lilac: #c5a4ff;
   --edge: #ffffff18;
-  background: radial-gradient(ellipse at 78% 0%, #1a2e44, transparent 50%), #0b131f;
+  background: radial-gradient(ellipse at 78% 0%, #38205f, transparent 50%), #110b20;
   color: #fafafa;
   font:
     500 16px Outfit,
@@ -65,13 +65,13 @@ p,
 summary {
   font-size: 15px;
   line-height: 1.45;
-  color: #bacadb;
+  color: #c7bada;
   margin-top: 8px;
   overflow-wrap: anywhere;
 }
 section,
 .login {
-  background: #162230;
+  background: #261a3e;
   border: 1px solid var(--edge);
   border-radius: 22px;
   padding: 24px;
@@ -93,7 +93,7 @@ section,
 button,
 input {
   border: 1px solid #ffffff29;
-  background: #101c2a;
+  background: #1b102f;
   font: inherit;
   color: inherit;
   border-radius: 12px;
@@ -116,7 +116,7 @@ button:disabled {
 }
 button[aria-pressed='true'],
 .primary {
-  color: #141926;
+  color: #201431;
   background: var(--peach);
 }
 .primary {
@@ -164,7 +164,7 @@ strong {
   margin: 16px 0;
 }
 .route {
-  background: linear-gradient(115deg, #263651, #302139 75%, #442638);
+  background: linear-gradient(115deg, #422469, #321d48 75%, #542744);
 }
 .flow {
   grid-template-columns: repeat(3, 1fr);
@@ -189,7 +189,7 @@ strong {
 .column {
   flex: 1;
   font-size: 13px;
-  color: #bacadb;
+  color: #c7bada;
 }
 .bars {
   height: 136px;
@@ -203,7 +203,7 @@ strong {
 }
 i,
 em {
-  background: var(--blue);
+  background: var(--lilac);
   border-radius: 4px 4px 0 0;
   width: min(35%, 22px);
 }
@@ -254,7 +254,7 @@ td {
   padding: 13px 4px;
 }
 th {
-  color: #bacadb;
+  color: #c7bada;
   font-size: 13px;
 }
 th:first-child,

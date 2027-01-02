@@ -18,7 +18,7 @@ async function getDiscordStats() {
 
 async function getInstagramViews(req) {
   const date = new Date().toISOString().slice(0, 10);
-  const response = await fetch(`https://www.mottameister.xyz/api/instagram-views?date=${date}`);
+  const response = await fetch(`https://www.mottameister.xyz/api/instagram-views?date=${date}&highlights=1`);
   if (!response.ok) return null;
   const payload = await response.json();
   return payload?.ok ? payload : null;
