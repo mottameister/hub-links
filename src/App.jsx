@@ -222,7 +222,6 @@ const modalContent = {
     title: 'Produtos que eu uso',
     subtitle: 'Alguns links são de afiliado.',
     links: [
-      ['Mouses dos vídeos', 'RAGNOK 88 e ErgoStrike7', null, 'mice'],
       [
         'Amazon BR',
         'Setup, jogos, casa e recomendações no Brasil.',
@@ -233,6 +232,7 @@ const modalContent = {
         'Setup, jogos, casa e recomendações nos EUA.',
         'https://www.amazon.com/shop/mottameister?ccs_id=e601d8bd-0a1b-421a-bc96-e0ce5841f050',
       ],
+      ['Mouses dos vídeos', 'RAGNOK 88 e ErgoStrike7', null, 'mice'],
       ['Temu', 'Achadinhos do programa de influencer.', 'https://temu.to/k/p3fxhtj7nzz'],
     ],
   },
