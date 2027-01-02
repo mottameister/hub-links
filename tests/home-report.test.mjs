@@ -51,10 +51,20 @@ test('home report requires auth, separates visitor, visit and click, and exclude
     assert.equal((await post(...row)).status, 200);
   sql.exec("UPDATE home_events SET day=CASE WHEN page LIKE 'a%' THEN '2026-05-01' ELSE '2026-05-02' END");
   const data = await (await send({ headers: { authorization: 'Bearer test-only' } })).json();
-  assert.deepEqual(data.totals, { visitors: 1, visits: 2, clicks: 3, youtube: 2, converted: 1 });
+  assert.deepEqual(data.totals, { visitors: 1, visits: 2, clicks: 3, youtube: 2, viewers: 1, converted: 1 });
   assert.equal(data.daily.length, 2);
   assert.equal(data.origins.find((o) => o.source === 'Instagram').converted, 1);
   assert.equal(data.ranking.length, 3);
   assert.equal(JSON.stringify(data).includes('c'.repeat(32)), false);
   sql.close();
+});
+
+import { originFor } from '../src/tracking.js';
+test('attribution supports bio, Instagram app, redirects and missing sources', () => {
+  assert.equal(originFor('?utm_source=instagram&utm_medium=bio', '', ''), 'Instagram');
+  assert.equal(originFor('', 'https://l.instagram.com/', ''), 'Instagram');
+  assert.equal(originFor('', '', 'Mozilla Instagram 342.0'), 'Instagram');
+  assert.equal(originFor('', 'https://www.google.com.br/', ''), 'Google');
+  assert.equal(originFor('', 'https://notinstagram.com/', ''), 'Outros');
+  assert.equal(originFor('', '', ''), 'Direto / desconhecido');
 });

@@ -58,6 +58,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve('index.html'),
+        analytics: resolve('analytics/index.html'),
         printQueue: resolve('fila-3d/index.html'),
         mediaKit: resolve('media-kit/index.html'),
         gtEngineer: resolve('gt-engineer/index.html'),

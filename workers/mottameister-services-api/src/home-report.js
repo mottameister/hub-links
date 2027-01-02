@@ -49,6 +49,7 @@ export async function report(db, params) {
   const metrics = `COUNT(DISTINCT visitor) visitors, COUNT(DISTINCT page) visits,
     COUNT(CASE WHEN action!='view' THEN 1 END) clicks,
     COUNT(CASE WHEN action IN ('YouTube','YouTube · Lives') THEN 1 END) youtube,
+    COUNT(DISTINCT CASE WHEN action IN ('YouTube','YouTube · Lives') THEN visitor END) viewers,
     COUNT(DISTINCT CASE WHEN action IN ('YouTube','YouTube · Lives') THEN page END) converted`;
   const query = (fields = '', tail = '') =>
     db

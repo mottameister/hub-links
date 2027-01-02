@@ -318,7 +318,7 @@ function Modal({ type, onClose, onOpen }) {
         <div className="modal-links">
           {content.links.map(([title, description, href, action]) =>
             action ? (
-              <button key={title} type="button" onClick={() => onOpen(action)}>
+              <button data-track={title} key={title} type="button" onClick={() => onOpen(action)}>
                 <span>
                   <strong>{title}</strong>
                   {description && <small>{description}</small>}
@@ -327,6 +327,9 @@ function Modal({ type, onClose, onOpen }) {
               </button>
             ) : (
               <a
+                data-track={
+                  type === 'modpack' ? 'Modpack · ' + title : type === 'live' ? title + ' · Lives' : title
+                }
                 key={title}
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
@@ -399,9 +402,13 @@ export default function App() {
           motta<span>meister</span>
         </a>
         <nav className={menu ? 'open' : ''}>
-          <a href="#toca">Toca da Coruja</a>
-          <a href="#projetos">Projetos</a>
-          <button {...go('live')}>
+          <a data-track="Menu · Toca" href="#toca">
+            Toca da Coruja
+          </a>
+          <a data-track="Menu · Projetos" href="#projetos">
+            Projetos
+          </a>
+          <button data-track="Lives · Menu" {...go('live')}>
             <LuRadio /> Onde assistir às lives
           </button>
         </nav>
@@ -426,14 +433,14 @@ export default function App() {
             </p>
           </div>
           <div className="social">
-            <a className="yt" {...go(yt[2])}>
+            <a data-track="YouTube" className="yt" {...go(yt[2])}>
               <FaYoutube />
               Meu canal no YouTube
               <Arrow />
             </a>
             <div className="net">
               {socials.map(([[name, handle, url], Icon]) => (
-                <a key={name} aria-label={name} title={name + ' ' + handle} {...go(url)}>
+                <a data-track={name} key={name} aria-label={name} title={name + ' ' + handle} {...go(url)}>
                   <Icon />
                 </a>
               ))}
@@ -448,6 +455,7 @@ export default function App() {
                 id={url === featured[0].href ? 'parcerias' : undefined}
                 key={name}
                 style={{ '--color': color }}
+                data-track={name}
                 {...go(url)}
               >
                 <i>
@@ -478,8 +486,13 @@ export default function App() {
               {items.map(({ title, href, action, description }) => {
                 const Tag = href ? 'a' : 'button';
                 return (
-                  <Tag key={title} {...go(href || action)}>
-                    <span>{title === 'Server Toca da Coruja' ? 'Status do servidor' : title}
+                  <Tag
+                    data-track={title === 'Server Toca da Coruja' ? 'Status do servidor' : title}
+                    key={title}
+                    {...go(href || action)}
+                  >
+                    <span>
+                      {title === 'Server Toca da Coruja' ? 'Status do servidor' : title}
                       {id === 'toca' && <small>{description}</small>}
                     </span>
                     {href ? <Arrow /> : <LuChevronRight />}
@@ -501,10 +514,22 @@ export default function App() {
               Entre, explore, mexa na estante de Funkos, espie minhas impressões 3D, veja as peças do meu PC.
             </p>
             <div className="loft-actions">
-              <a className="loft-enter" href={loftRoomUrl} target="_blank" rel="noreferrer">
+              <a
+                data-track="Entrar no quarto"
+                className="loft-enter"
+                href={loftRoomUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Entrar no quarto <span aria-hidden="true">↗</span>
               </a>
-              <a className="loft-docs" href="https://www.loftapp.io/" target="_blank" rel="noreferrer">
+              <a
+                data-track="Acesse a Loft"
+                className="loft-docs"
+                href="https://www.loftapp.io/"
+                target="_blank"
+                rel="noreferrer"
+              >
                 Acesse a Loft <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -520,7 +545,12 @@ export default function App() {
                 allowFullScreen
               />
             ) : (
-              <button className="loft-preview" type="button" onClick={() => setLoftOpen(true)}>
+              <button
+                data-track="Carregar quarto 3D"
+                className="loft-preview"
+                type="button"
+                onClick={() => setLoftOpen(true)}
+              >
                 <img
                   src="/loft-room-share.jpg"
                   alt=""
@@ -542,10 +572,12 @@ export default function App() {
         </section>
       </main>
       <footer>
-        <a {...go(featured[2].href)}>
+        <a data-track="Anuncie no Corujão" {...go(featured[2].href)}>
           Anuncie no Corujão <Arrow />
         </a>
-        <button {...go('live')}>Onde assistir às lives</button>
+        <button data-track="Lives · Rodapé" {...go('live')}>
+          Onde assistir às lives
+        </button>
         <a href="#top">
           Topo <LuArrowUp />
         </a>
