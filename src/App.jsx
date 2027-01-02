@@ -395,11 +395,7 @@ export default function App() {
     >
       <header id="top">
         <a href="#top" className="logo">
-          <svg width="36" height="28" viewBox="0 0 38 26" fill="currentColor" aria-hidden="true">
-            <path d="M0 24L7 2H14L17 13 25 2H32L25 24H18L21 15 14 24 11 14 8 24Z" />
-            <path d="M28 24L35 2H38L31 24Z" />
-          </svg>
-          motta<span>meister</span>
+          <img src={light ? "/marca/bigode-claro.svg" : "/marca/bigode-pessego.svg"} alt="mottameister" width="725" height="104" />
         </a>
         <nav className={menu ? 'open' : ''}>
           <a data-track="Menu · Toca" href="#toca">

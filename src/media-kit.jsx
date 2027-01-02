@@ -3,6 +3,7 @@ const themeButton = document.querySelector('.theme-toggle');
 function applyTheme(theme) {
   const isDark = theme === 'dark';
   document.documentElement.dataset.theme = theme;
+  document.querySelector('.wordmark img').src = isDark ? '/marca/bigode-pessego.svg' : '/marca/bigode-claro.svg';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#172635' : '#e8eef4');
 
   if (themeButton) {

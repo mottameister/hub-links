@@ -244,7 +244,7 @@ function Panel() {
     <main>
       <header>
         <a href="/" className="brand">
-          motta<span>meister</span>
+          <img src="/marca/bigode-pessego.svg" alt="mottameister" width="725" height="104" />
         </a>
         {data && (
           <button onClick={exit}>

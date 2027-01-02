@@ -115,7 +115,7 @@ h1, h2, h3, p { margin-top: 0; }
 [data-theme='light'] .primary-button { background: linear-gradient(130deg, rgba(255, 255, 255, .76), rgba(191, 221, 239, .35)); }
 .topbar { display: flex; align-items: center; gap: 14px; min-height: 84px; border-bottom: 1px solid var(--line); }
 .wordmark { display: flex; align-items: baseline; flex-wrap: wrap; width: 176px; flex: 0 0 176px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .045em; }
-.wordmark > span { color: var(--accent); }
+.wordmark img { width: 100%; height: auto; }
 .wordmark small { flex: 0 0 100%; margin-top: 2px; color: var(--subtle); font-family: 'DM Sans', sans-serif; font-size: 9px; letter-spacing: .16em; }
 .nav-links { display: flex; gap: 18px; margin-left: auto; }
 .nav-links a { color: var(--muted); font-size: 12px; font-weight: 700; transition: color .2s ease; }

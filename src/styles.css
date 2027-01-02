@@ -74,21 +74,9 @@ header {
   position: relative;
   z-index: 2;
 }
-.logo {
-  font-size: 23px;
-  font-weight: 740;
-  letter-spacing: -1px;
-  gap: 0;
-  margin-right: auto;
-}
-.logo span,
-.logo svg,
-nav svg {
-  color: var(--accent);
-}
-.logo svg {
-  margin-right: 9px;
-}
+.logo { margin-right: auto; min-height: 44px; }
+.logo img { width: 202px; height: auto; }
+nav svg { color: var(--accent); }
 nav {
   gap: 30px;
   font-size: 15px;
@@ -399,12 +387,7 @@ button {
     height: 68px;
     gap: 8px;
   }
-  .logo {
-    font-size: 19px;
-  }
-  .logo svg {
-    width: 29px;
-  }
+  .logo img { width: min(166px, 54vw); }
   .theme,
   .menu {
     width: 38px;

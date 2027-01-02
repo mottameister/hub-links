@@ -43,13 +43,7 @@ header {
   height: 84px;
   margin-bottom: 16px;
 }
-.brand {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: white;
-  text-decoration: none;
-}
+.brand img { display: block; width: min(202px, 54vw); height: auto; }
 span,
 svg {
   color: var(--peach);
