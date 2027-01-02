@@ -360,7 +360,7 @@ const socials = [
 ];
 const cards = [
   [LuShoppingBag, 'Produtos que eu uso', 'Mouses, setup e mais', 'shop', '#ffb28e'],
-  [FaDiscord, 'Entrar no Discord', 'Comunidade da Toca', tocaLinks[0].href, '#aca6ff'],
+  [FaDiscord, 'Entrar no Discord', 'Comunidade da Toca', tocaLinks[0].href, '#bf9aff'],
   [LuBox, 'Baixar o modpack', 'Cobblemon • Full e Lite', 'modpack', '#86e1b3'],
   [LuHandshake, 'Parcerias', 'Mídia kit e contato', featured[0].href, '#ffd682'],
 ];
@@ -374,7 +374,7 @@ export default function App() {
   useEffect(() => {
     const mode = light ? 'light' : 'dark';
     document.documentElement.dataset.theme = mode;
-    document.querySelector('meta[name="theme-color"]').content = light ? '#edf2f7' : '#0b131f';
+    document.querySelector('meta[name="theme-color"]').content = light ? '#f4efff' : '#110b20';
     try {
       localStorage.setItem('mottameister-theme', mode);
     } catch {}
