@@ -467,15 +467,7 @@ export default function App() {
         <div className="more">
           {[
             ['toca', 'Toca da Coruja', tocaLinks.slice(1, 4)],
-            [
-              'projetos',
-              'Projetos',
-              [
-                ...specialLinks,
-                { title: 'Meu quarto 3D na Loft', href: '#loft' },
-                { title: 'Conheça a Loft', href: 'https://www.loftapp.io/' },
-              ],
-            ],
+            ['projetos', 'Projetos', specialLinks],
           ].map(([id, title, items]) => (
             <section key={id} id={id}>
               <h2>{title}</h2>
