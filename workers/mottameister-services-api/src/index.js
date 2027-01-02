@@ -1,3 +1,4 @@
+import { record, report } from './home-report.js';
 import { handlePrintQueue } from './print-queue.js';
 import { handlePrintCamera } from './print-camera.js';
 import { handlePrintLive } from './print-live.js';
@@ -1580,6 +1581,17 @@ export default {
       if (url.pathname === "/api/shop/retry-delivery" && request.method === "POST") return json(await handleRetryDelivery(request, env), 200, request);
       if (url.pathname === "/api/shop/sync-payment" && request.method === "POST") return handleSyncPayment(request, env);
       if (url.pathname === "/api/shop/archive-tests" && request.method === "POST") return json(await handleArchiveTests(request, env), 200, request);
+      if (url.pathname === "/api/analytics/home") {
+        if (request.method === "GET") {
+          await requireShopAdminAuth(request, env);
+          return json(await report(env.DB, url.searchParams), 200, request);
+        }
+        if (request.method === "POST") {
+          if (!allowedOrigins.has(request.headers.get("origin"))) return json({error:"Forbidden"}, 403, request);
+          if (Number(request.headers.get("content-length")) > 1024) return json({error:"Too large"}, 413, request);
+          return json(await record(env.DB, await parseBody(request)), 200, request);
+        }
+      }
       if (url.pathname === "/api/analytics/click") return json(await handleAnalytics(request, env), 200, request);
       return json({ error: "Not found." }, 404, request);
     } catch (error) {

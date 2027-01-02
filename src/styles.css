@@ -251,7 +251,8 @@ small {
 }
 .more section {
   overflow: hidden;
-  align-self: start;
+  display: flex;
+  flex-direction: column;
   padding-bottom: 10px;
 }
 h2 {
@@ -280,6 +281,8 @@ h2 {
   text-align: left;
   justify-content: space-between;
 }
+.more section > :is(a,button) { flex: 1; }
+@media (max-width: 760px) { #toca small { display: none; } }
 .more svg,
 .modal-links svg {
   flex: none;

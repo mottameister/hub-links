@@ -65,7 +65,7 @@ const tocaLinks = [
   },
   {
     title: 'Coruja Cup',
-    description: 'Aguardando a data do próximo torneio. Fique atento no Discord.',
+    description: 'Torneios e próximas edições.',
     meta: 'PRÓXIMA EDIÇÃO',
     icon: '🏆',
     href: '/coruja-cup/',
@@ -73,7 +73,7 @@ const tocaLinks = [
   },
   {
     title: 'Server Toca da Coruja',
-    description: 'Consulte o status do servidor em um só lugar.',
+    description: 'Veja se o servidor está online.',
     meta: 'AO VIVO',
     icon: '📡',
     tone: 'green',
@@ -475,11 +475,13 @@ export default function App() {
           ].map(([id, title, items]) => (
             <section key={id} id={id}>
               <h2>{title}</h2>
-              {items.map(({ title, href, action }) => {
+              {items.map(({ title, href, action, description }) => {
                 const Tag = href ? 'a' : 'button';
                 return (
                   <Tag key={title} {...go(href || action)}>
-                    {title === 'Server Toca da Coruja' ? 'Status do servidor' : title}
+                    <span>{title === 'Server Toca da Coruja' ? 'Status do servidor' : title}
+                      {id === 'toca' && <small>{description}</small>}
+                    </span>
                     {href ? <Arrow /> : <LuChevronRight />}
                   </Tag>
                 );
